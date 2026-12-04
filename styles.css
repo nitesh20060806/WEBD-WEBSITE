@@ -1,0 +1,1146 @@
+/* Elite Ballers BC styles: colors, layout, court, and player cards. */
+
+:root {
+  --ink:#10110f;
+  --paper:#f5f3ed;
+  --muted:#aaa99f;
+  --lime:#d6ff43;
+  --accent:#ff8a3d;
+  --line:rgba(255,255,255,.14);
+  --display:'Barlow Condensed',Impact,sans-serif;
+  --body:'DM Sans',sans-serif
+}
+* {
+  box-sizing:border-box
+}
+html {
+  scroll-behavior:smooth
+}
+body {
+  margin:0;
+  background:var(--ink);
+  color:var(--paper);
+  font-family:var(--body);
+  -webkit-font-smoothing:antialiased
+}
+a {
+  color:inherit;
+  text-decoration:none
+}
+button {
+  font:inherit
+}
+/* Top announcement bar and navigation */
+.topline {
+  height:34px;
+  padding:0 6.2%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  background:var(--lime);
+  color:var(--ink);
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:.14em;
+  text-transform:uppercase
+}
+.topline span:last-child {
+  opacity:.68
+}
+.nav {
+  height:78px;
+  padding:0 6.2%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid var(--line);
+  position:relative;
+  z-index:5
+}
+.brand {
+  display:flex;
+  align-items:center;
+  gap:11px;
+  font-family:var(--display);
+  font-weight:800;
+  font-size:21px;
+  letter-spacing:.02em
+}
+.crest {
+  width:37px;
+  height:37px;
+  display:grid;
+  place-items:center;
+  background:var(--lime);
+  color:var(--ink);
+  clip-path:polygon(50% 0,94% 15%,88% 75%,50% 100%,12% 75%,6% 15%);
+  font-family:var(--display);
+  font-size:20px;
+  font-weight:900
+}
+.nav-links {
+  display:flex;
+  gap:32px;
+  align-items:center
+}
+.nav-links a {
+  font-size:12px;
+  color:#d0d0c9;
+  transition:color .2s
+}
+.nav-links a:hover {
+  color:var(--accent)
+}
+.nav-action,.button {
+  display:inline-flex;
+  align-items:center;
+  gap:17px;
+  background:var(--lime);
+  color:var(--ink);
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  padding:14px 18px;
+  transition:transform .2s,background .2s
+}
+.nav-action:hover,.button:hover {
+  transform:translateY(-2px);
+  background:#e3ff78
+}
+.menu-toggle {
+  display:none;
+  background:none;
+  color:var(--paper);
+  border:0;
+  font-size:24px
+}
+/* Homepage introduction and basketball illustration */
+.hero {
+  min-height:590px;
+  position:relative;
+  overflow:hidden;
+  display:grid;
+  grid-template-columns:1.05fr .95fr;
+  padding:78px 6.2% 62px;
+  align-items:center
+}
+.hero:before {
+  content:'N';
+  position:absolute;
+  right:17%;
+  top:-113px;
+  font-family:var(--display);
+  font-size:650px;
+  font-weight:900;
+  line-height:1;
+  color:rgba(255,255,255,.025);
+  pointer-events:none
+}
+.hero-copy {
+  position:relative;
+  z-index:2;
+  max-width:630px
+}
+.eyebrow {
+  font-size:10px;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  color:var(--accent);
+  font-weight:700;
+  display:flex;
+  align-items:center;
+  gap:10px
+}
+.eyebrow:before {
+  content:'';
+  width:22px;
+  height:1px;
+  background:currentColor
+}
+.hero h1 {
+  font-family:var(--display);
+  font-size:clamp(78px,11.7vw,158px);
+  line-height:.78;
+  letter-spacing:-.045em;
+  text-transform:uppercase;
+  margin:25px 0 27px;
+  font-weight:900
+}
+.hero h1 span {
+  color:var(--accent);
+  display:block
+}
+.hero-copy p {
+  font-size:14px;
+  line-height:1.8;
+  color:#b9b9b0;
+  max-width:380px;
+  margin:0 0 29px
+}
+.hero-buttons {
+  display:flex;
+  align-items:center;
+  gap:24px
+}
+.text-link {
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  border-bottom:1px solid var(--muted);
+  padding:9px 0
+}
+.hero-visual {
+  height:420px;
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center
+}
+.orb {
+  position:absolute;
+  width:min(38vw,400px);
+  aspect-ratio:1;
+  border-radius:50%;
+  background:radial-gradient(circle at 36% 34%,#e8ff89 0,#c6ef32 45%,#85ac09 100%);
+  box-shadow:0 0 100px rgba(197,239,50,.12)
+}
+.ball {
+  position:relative;
+  width:min(32vw,330px);
+  aspect-ratio:1;
+  border-radius:50%;
+  background:radial-gradient(circle at 36% 27%,#f1a45c,#ce642c 59%,#8f3819);
+  box-shadow:18px 35px 55px #0009;
+  transform:rotate(-22deg);
+  overflow:hidden
+}
+.ball:before,.ball:after {
+  content:'';
+  position:absolute;
+  border:4px solid #31180e;
+  border-radius:50%
+}
+.ball:before {
+  width:142%;
+  height:60%;
+  top:20%;
+  left:-21%
+}
+.ball:after {
+  width:56%;
+  height:142%;
+  top:-21%;
+  left:22%
+}
+.ball .seam {
+  position:absolute;
+  width:150%;
+  height:1px;
+  border-top:4px solid #31180e;
+  left:-25%;
+  top:49%;
+  transform:rotate(49deg)
+}
+.ball-word {
+  position:absolute;
+  z-index:2;
+  right:4%;
+  bottom:9%;
+  font-family:var(--display);
+  font-size:12px;
+  letter-spacing:.18em;
+  color:#26120b;
+  transform:rotate(-20deg);
+  font-weight:800
+}
+.hero-stamp {
+  position:absolute;
+  right:5%;
+  top:6%;
+  border:1px solid #ffffff43;
+  width:78px;
+  height:78px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  text-align:center;
+  color:var(--accent);
+  font-family:var(--display);
+  font-size:12px;
+  line-height:1.1;
+  transform:rotate(12deg)
+}
+.hero-stamp b {
+  font-size:19px
+}
+.visual-note {
+  position:absolute;
+  left:7%;
+  bottom:8%;
+  font-size:9px;
+  letter-spacing:.16em;
+  color:#aaa;
+  text-transform:uppercase;
+  line-height:1.7
+}
+/* Scrolling club motto */
+.ticker {
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+  height:54px;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  white-space:nowrap;
+  color:var(--accent);
+  font-family:var(--display);
+  font-size:18px;
+  font-weight:700;
+  letter-spacing:.12em
+}
+.ticker-track {
+  display:flex;
+  animation:scroll 27s linear infinite
+}
+.ticker span {
+  padding:0 24px
+}
+.ticker i {
+  font-style:normal;
+  color:#555
+}
+.ticker-track:hover {
+  animation-play-state:paused
+}
+@keyframes scroll {
+  to {
+    transform:translateX(-50%)
+  }
+}
+/* Shared page section spacing and headings */
+.section {
+  padding:98px 6.2%
+}
+.section-head {
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  margin-bottom:37px
+}
+.section-kicker {
+  font-size:10px;
+  letter-spacing:.18em;
+  color:var(--accent);
+  text-transform:uppercase;
+  font-weight:700
+}
+.section h2 {
+  font-family:var(--display);
+  font-size:clamp(48px,6vw,76px);
+  line-height:.9;
+  text-transform:uppercase;
+  letter-spacing:-.025em;
+  margin:12px 0 0
+}
+.section-head>p {
+  font-size:12px;
+  color:var(--muted);
+  max-width:265px;
+  line-height:1.7;
+  margin:0 0 4px
+}
+.next {
+  background:var(--paper);
+  color:var(--ink)
+}
+.next .section-kicker {
+  color:#677f08
+}
+.match-card {
+  border:1px solid #181a16;
+  background:#eeece5;
+  display:grid;
+  grid-template-columns:1fr 1.2fr 1fr;
+  align-items:center;
+  min-height:190px;
+  padding:32px 5%;
+  position:relative
+}
+.match-side {
+  text-align:center
+}
+.match-side .team-mark {
+  width:56px;
+  height:56px;
+  margin:0 auto 12px;
+  background:var(--ink);
+  color:var(--accent);
+  clip-path:polygon(50% 0,94% 15%,88% 75%,50% 100%,12% 75%,6% 15%);
+  display:grid;
+  place-items:center;
+  font-family:var(--display);
+  font-size:26px;
+  font-weight:800
+}
+.match-side strong {
+  font-family:var(--display);
+  font-size:21px;
+  letter-spacing:.03em;
+  text-transform:uppercase
+}
+.match-side small {
+  display:block;
+  margin-top:5px;
+  font-size:9px;
+  text-transform:uppercase;
+  letter-spacing:.14em;
+  color:#777
+}
+.match-info {
+  text-align:center;
+  border-left:1px solid #d3d1c9;
+  border-right:1px solid #d3d1c9
+}
+.match-info .date {
+  font-size:10px;
+  text-transform:uppercase;
+  letter-spacing:.14em;
+  color:#62625b;
+  font-weight:700
+}
+.match-info .time {
+  font-family:var(--display);
+  font-size:53px;
+  line-height:1.1;
+  font-weight:800
+}
+.match-info .venue {
+  font-size:11px;
+  color:#686860
+}
+.match-link {
+  position:absolute;
+  right:17px;
+  top:15px;
+  color:#71716a;
+  font-size:11px
+}
+.numbers {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  border:1px solid var(--line);
+  margin-top:20px
+}
+.number {
+  padding:25px 30px;
+  border-right:1px solid var(--line)
+}
+.number:last-child {
+  border:0
+}
+.number b {
+  display:block;
+  font-family:var(--display);
+  font-size:40px;
+  line-height:1;
+  color:var(--accent)
+}
+.number span {
+  font-size:9px;
+  text-transform:uppercase;
+  letter-spacing:.14em;
+  color:#999;
+  margin-top:7px;
+  display:block
+}
+/* Player cards */
+.roster {
+  background:#171815
+}
+.roster-grid {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:13px
+}
+.player {
+  min-width:0;
+  position:relative;
+  background:#22231f;
+  overflow:hidden
+}
+.player-art {
+  height:270px;
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:radial-gradient(ellipse at 50% 55%,#3c3f33 0,#22231f 68%);
+  overflow:hidden
+}
+.player-art:before {
+  content:'';
+  position:absolute;
+  width:190px;
+  height:190px;
+  border:1px solid #ffffff12;
+  border-radius:50%
+}
+.player-art:after {
+  content:'';
+  position:absolute;
+  width:235px;
+  height:1px;
+  background:#ffffff13;
+  transform:rotate(-36deg)
+}
+.player-silhouette {
+  position:absolute;
+  bottom:-4px;
+  width:142px;
+  height:200px;
+  background:linear-gradient(130deg,#5d6051,#272a22 75%);
+  border-radius:80px 80px 10px 10px;
+  clip-path:polygon(32% 5%,68% 5%,78% 23%,100% 37%,88% 54%,78% 49%,84% 100%,16% 100%,22% 49%,12% 54%,0 37%,22% 23%)
+}
+.player-no {
+  position:absolute;
+  z-index:1;
+  bottom:28px;
+  font-family:var(--display);
+  font-size:92px;
+  line-height:1;
+  font-weight:900;
+  color:var(--accent);
+  opacity:.9
+}
+.player-position {
+  position:absolute;
+  left:14px;
+  top:14px;
+  font-size:9px;
+  letter-spacing:.1em;
+  color:#dfded6;
+  background:#10110f9e;
+  padding:7px 9px
+}
+.player-copy {
+  padding:16px 17px 19px
+}
+.player-copy small {
+  font-size:9px;
+  letter-spacing:.14em;
+  color:var(--accent);
+  text-transform:uppercase
+}
+.player-copy h3 {
+  font-family:var(--display);
+  font-size:26px;
+  margin:4px 0 0;
+  text-transform:uppercase
+}
+.player-copy p {
+  font-size:10px;
+  color:#a5a59b;
+  margin:5px 0 0
+}
+/* Club story and values */
+.club-grid {
+  display:grid;
+  grid-template-columns:1.05fr .95fr;
+  gap:70px;
+  align-items:center
+}
+.club-copy p {
+  font-size:13px;
+  color:#b3b3ab;
+  line-height:1.9;
+  max-width:490px
+}
+.club-copy .button {
+  margin-top:16px
+}
+.club-art {
+  height:335px;
+  background:linear-gradient(145deg,#cfff3f,#96bc10);
+  position:relative;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center
+}
+.club-art:before {
+  content:'ELITE';
+  position:absolute;
+  left:-12px;
+  top:38px;
+  color:#10110f0b;
+  font-family:var(--display);
+  font-weight:900;
+  font-size:130px;
+  line-height:.8
+}
+.club-art-mark {
+  font-family:var(--display);
+  font-size:240px;
+  font-weight:900;
+  color:#11130e;
+  line-height:1;
+  transform:rotate(-9deg)
+}
+.club-art-label {
+  position:absolute;
+  right:18px;
+  bottom:15px;
+  color:#11130e;
+  font-size:9px;
+  letter-spacing:.17em;
+  text-transform:uppercase;
+  font-weight:700
+}
+.values {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:14px;
+  margin-top:48px
+}
+.value {
+  border-top:1px solid var(--line);
+  padding-top:15px
+}
+.value b {
+  font-family:var(--display);
+  font-size:22px;
+  text-transform:uppercase
+}
+.value span {
+  display:block;
+  font-size:10px;
+  color:#a3a39a;
+  line-height:1.6;
+  margin-top:6px
+}
+.table-section {
+  background:var(--paper);
+  color:var(--ink)
+}
+.table-section .section-kicker {
+  color:var(--accent)
+}
+.table-wrap {
+  overflow-x:auto
+}
+.standings {
+  border-collapse:collapse;
+  width:100%;
+  text-align:left;
+  min-width:520px
+}
+.standings th {
+  font-size:9px;
+  text-transform:uppercase;
+  letter-spacing:.13em;
+  color:#77766f;
+  padding:12px 14px;
+  border-bottom:1px solid #c9c7bf
+}
+.standings td {
+  padding:15px 14px;
+  border-bottom:1px solid #dedcd4;
+  font-size:12px
+}
+.standings tr:first-child td {
+  font-weight:700
+}
+.standings td:first-child {
+  color:#74746c;
+  width:50px
+}
+.standings td:nth-child(2) {
+  font-weight:700
+}
+.standings .ours {
+  background:#e8edda
+}
+/* Membership banner */
+.form {
+  background:#d6ff43;
+  color:#111;
+  padding:68px 6.2%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:30px
+}
+.form h2 {
+  font-family:var(--display);
+  font-size:clamp(46px,6vw,76px);
+  line-height:.85;
+  text-transform:uppercase;
+  max-width:500px;
+  margin:0
+}
+.form p {
+  font-size:12px;
+  line-height:1.7;
+  max-width:330px
+}
+.form .button {
+  background:#111;
+  color:#e7e6de
+}
+/* Footer links and club mark */
+.footer {
+  padding:33px 6.2%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-top:1px solid var(--line);
+  font-size:10px;
+  color:#aaa
+}
+.footer-links {
+  display:flex;
+  gap:20px
+}
+.footer-links a:hover {
+  color:var(--accent)
+}
+/* Adjust the layout for smaller screens */
+@media(max-width:760px) {
+  /* Top announcement bar and navigation */
+.topline {
+    padding:0 5%;
+    font-size:8px
+  }
+  .topline span:last-child {
+    display:none
+  }
+  .nav {
+    height:68px;
+    padding:0 5%
+  }
+  .nav-links {
+    display:none;
+    position:absolute;
+    top:68px;
+    left:0;
+    right:0;
+    background:#171815;
+    padding:23px 5%;
+    flex-direction:column;
+    align-items:flex-start;
+    border-bottom:1px solid var(--line)
+  }
+  .nav-links.open {
+    display:flex
+  }
+  .nav-action {
+    display:none
+  }
+  .menu-toggle {
+    display:block
+  }
+  /* Homepage introduction and basketball illustration */
+.hero {
+    grid-template-columns:1fr;
+    padding:62px 5% 30px;
+    min-height:0
+  }
+  .hero h1 {
+    font-size:clamp(76px,17vw,130px)
+  }
+  .hero-visual {
+    height:315px;
+    margin-top:15px
+  }
+  .orb {
+    width:265px
+  }
+  .ball {
+    width:222px
+  }
+  .hero-stamp {
+    right:7%;
+    top:3%
+  }
+  .visual-note {
+    left:2%;
+    bottom:3%
+  }
+  /* Shared page section spacing and headings */
+.section {
+    padding:72px 5%
+  }
+  .section-head {
+    align-items:flex-start;
+    gap:18px;
+    flex-direction:column
+  }
+  .section-head>p {
+    max-width:380px
+  }
+  .match-card {
+    grid-template-columns:1fr 1fr 1fr;
+    padding:29px 12px;
+    min-height:150px
+  }
+  .match-info .time {
+    font-size:40px
+  }
+  .match-side .team-mark {
+    width:45px;
+    height:45px
+  }
+  .match-side strong {
+    font-size:15px
+  }
+  .match-side small {
+    font-size:8px
+  }
+  .numbers {
+    margin-top:12px
+  }
+  .number {
+    padding:18px 12px
+  }
+  .number b {
+    font-size:31px
+  }
+  .number span {
+    font-size:8px
+  }
+  .roster-grid {
+    grid-template-columns:repeat(2,1fr);
+    gap:10px
+  }
+  .player-art {
+    height:225px
+  }
+  /* Club story and values */
+.club-grid {
+    grid-template-columns:1fr;
+    gap:30px
+  }
+  .club-art {
+    height:260px
+  }
+  .club-art-mark {
+    font-size:190px
+  }
+  .values {
+    gap:10px
+  }
+  .value b {
+    font-size:18px
+  }
+  .value span {
+    font-size:9px
+  }
+  /* Membership banner */
+.form {
+    padding:55px 5%;
+    align-items:flex-start;
+    flex-direction:column;
+    gap:12px
+  }
+  .form p {
+    margin:0
+  }
+  /* Footer links and club mark */
+.footer {
+    padding:25px 5%;
+    gap:15px;
+    flex-wrap:wrap
+  }
+  .footer-links {
+    gap:13px
+  }
+}
+@media(max-width:390px) {
+  .roster-grid {
+    grid-template-columns:1fr 1fr
+  }
+  .player-art {
+    height:190px
+  }
+  .match-side strong {
+    font-size:13px
+  }
+  .match-info .time {
+    font-size:34px
+  }
+  .values {
+    grid-template-columns:1fr
+  }
+  .hero-buttons {
+    gap:16px
+  }
+}
+/* Court diagram and basketball positions */
+.positions-section {
+  background:var(--ink);
+  color:var(--paper)
+}
+.positions-section h2 span {
+  color:var(--paper)
+}
+.positions-section h2 em {
+  color:var(--accent);
+  font-style:normal
+}
+.positions-section .section-kicker {
+  color:var(--accent)
+}
+.position-court {
+  height:clamp(300px,48vw,530px);
+  position:relative;
+  overflow:hidden;
+  border:1px solid #a5764c;
+  background:repeating-linear-gradient(90deg,#ba8150 0,#c58c5a 85px,#b77d4b 170px);
+  box-shadow:inset 0 0 80px #4b291f38
+}
+.position-lines {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  fill:none;
+  stroke:#f7e4cc;
+  stroke-width:3;
+  opacity:.86
+}
+.basket-mark {
+  stroke:var(--accent);
+  stroke-width:6
+}
+.court-spot {
+  position:absolute;
+  z-index:2;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:5px;
+  transform:translate(-50%,-50%)
+}
+.court-spot b {
+  width:46px;
+  height:46px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  background:var(--lime);
+  border:2px solid #fff0d8;
+  color:#151610;
+  box-shadow:0 4px 14px #44261775;
+  font-family:var(--display);
+  font-size:19px
+}
+.court-spot span {
+  white-space:nowrap;
+  text-transform:uppercase;
+  letter-spacing:.09em;
+  font-size:9px;
+  font-weight:700;
+  color:#fff4e6;
+  text-shadow:0 1px 5px #45281c
+}
+.spot-pg {
+  left:65%;
+  top:22%
+}
+.spot-sg {
+  left:78%;
+  top:36%
+}
+.spot-sf {
+  left:78%;
+  top:70%
+}
+.spot-pf {
+  left:58%;
+  top:78%
+}
+.spot-c {
+  left:86%;
+  top:52%
+}
+.court-spot.opponent b {
+  background:#e94a4a;
+  color:#fff;
+  border-color:#ffe1e1
+}
+.opp-pg {
+  left:35%;
+  top:22%
+}
+.opp-sg {
+  left:22%;
+  top:36%
+}
+.opp-sf {
+  left:22%;
+  top:70%
+}
+.opp-pf {
+  left:42%;
+  top:78%
+}
+.opp-c {
+  left:14%;
+  top:52%
+}
+.court-team-key {
+  position:absolute;
+  left:3%;
+  top:4%;
+  display:flex;
+  gap:14px;
+  color:#fff4e6;
+  text-shadow:0 1px 5px #45281c;
+  font-size:9px;
+  font-weight:700;
+  letter-spacing:.07em;
+  text-transform:uppercase
+}
+.court-team-key span {
+  display:flex;
+  align-items:center;
+  gap:5px
+}
+.court-team-key i {
+  width:9px;
+  height:9px;
+  border-radius:50%;
+  display:inline-block
+}
+.key-lime {
+  background:var(--lime)
+}
+.key-red {
+  background:#e94a4a
+}
+.court-callout {
+  position:absolute;
+  bottom:5%;
+  left:50%;
+  transform:translateX(-50%);
+  font-size:9px;
+  font-weight:700;
+  letter-spacing:.15em;
+  color:#fff1dc;
+  text-shadow:0 1px 5px #442617;
+  white-space:nowrap
+}
+.court-callout span {
+  color:var(--lime);
+  font-size:16px;
+  padding-left:8px
+}
+.position-key {
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:10px;
+  margin-top:18px
+}
+.position-key>div {
+  border-top:2px solid var(--accent);
+  padding:11px 4px
+}
+.position-key b {
+  display:block;
+  font-family:var(--display);
+  font-size:20px;
+  color:var(--accent)
+}
+.position-key span {
+  display:block;
+  font-size:9px;
+  color:#aaa99f;
+  line-height:1.5;
+  margin-top:3px
+}
+.position-key>div:first-child {
+  border-color:var(--lime)
+}
+/* Adjust the layout for smaller screens */
+@media(max-width:760px) {
+  .position-court {
+    height:310px
+  }
+  .court-spot b {
+    width:34px;
+    height:34px;
+    font-size:15px
+  }
+  .court-spot span {
+    font-size:7px
+  }
+  .position-key {
+    grid-template-columns:repeat(2,1fr)
+  }
+  .position-key>div:last-child {
+    grid-column:span 2
+  }
+  .court-callout {
+    font-size:7px
+  }
+}
+.brand-accent {
+  color:var(--accent)
+}
+.dark-kicker {
+  color:#253306
+}
+.player-silhouette.silhouette-02 {
+  height:210px;
+  width:155px
+}
+.player-silhouette.silhouette-03 {
+  height:218px;
+  width:150px;
+  background:linear-gradient(130deg,#736c5e,#2e2a23 75%)
+}
+.player-silhouette.silhouette-04 {
+  height:225px;
+  width:160px;
+  background:linear-gradient(130deg,#61706a,#26312d 75%)
+}
+.player-silhouette.silhouette-05 {
+  height:207px;
+  background:linear-gradient(130deg,#645b54,#29231f 75%)
+}
+.player-silhouette.silhouette-06 {
+  height:199px;
+  width:135px;
+  background:linear-gradient(130deg,#68716c,#282c28 75%)
+}
+.player-silhouette.silhouette-07 {
+  height:211px;
+  background:linear-gradient(130deg,#736355,#30271f 75%)
+}
+.player-silhouette.silhouette-08 {
+  height:216px;
+  background:linear-gradient(130deg,#6b6354,#29251f 75%)
+}
+.player-silhouette.silhouette-09 {
+  height:222px;
+  background:linear-gradient(130deg,#596766,#222b2a 75%)
+}
+.player-silhouette.silhouette-10 {
+  height:229px;
+  width:165px;
+  background:linear-gradient(130deg,#716356,#2c241e 75%)
+}
+.player-silhouette.silhouette-11 {
+  height:198px;
+  width:136px;
+  background:linear-gradient(130deg,#5d6960,#232b26 75%)
+}
+.player-silhouette.silhouette-12 {
+  height:214px;
+  background:linear-gradient(130deg,#76665b,#2d251f 75%)
+}
+
+
