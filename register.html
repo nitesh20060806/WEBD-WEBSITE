@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10110f">
+  <meta name="description" content="Join the Elite Ballers BC community.">
+  <title>Register | Elite Ballers BC</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="topline">
+    <span>Elite Ballers BC · Est. 1998</span>
+    <span>One club. One city. All in.</span>
+  </div>
+  <header class="nav auth-nav">
+    <a class="brand" href="index.html">
+      <span class="crest">E</span>
+      <span>ELITE BALLERS <span class="brand-accent">BC</span></span>
+    </a>
+    <a class="auth-home-link" href="index.html">← Back to the club</a>
+  </header>
+
+  <main class="auth-shell">
+    <section class="auth-art" aria-label="Elite Ballers BC community">
+      <div class="auth-art-copy">
+        <span class="auth-kicker">Your next chapter starts here</span>
+        <h1>Find your<br>people.<br>Find your<br>game.</h1>
+      </div>
+      <div class="auth-art-mark" aria-hidden="true">E</div>
+      <span class="auth-art-note">Elite Ballers BC · Est. 1998</span>
+    </section>
+
+    <section class="auth-panel">
+      <div class="auth-card">
+        <span class="auth-kicker">Become a member</span>
+        <h2>Join Elite Ballers.</h2>
+        <p class="auth-intro">Get club news, find your place in the stands, and be part of the community.</p>
+
+        <form id="registerForm" class="auth-form">
+          <div class="auth-name-fields">
+            <div class="auth-field">
+              <label for="firstName">First name</label>
+              <input id="firstName" name="firstName" autocomplete="given-name" placeholder="First name" required>
+            </div>
+            <div class="auth-field">
+              <label for="lastName">Last name</label>
+              <input id="lastName" name="lastName" autocomplete="family-name" placeholder="Last name" required>
+            </div>
+          </div>
+          <div class="auth-field">
+            <label for="registerEmail">Email address</label>
+            <input id="registerEmail" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+          </div>
+          <div class="auth-field">
+            <label for="interest">I’m interested in</label>
+            <select id="interest" name="interest" required>
+              <option value="" disabled selected>Choose an option</option>
+              <option value="tickets">Game tickets and fan news</option>
+              <option value="playing">Playing for the club</option>
+              <option value="youth">Youth basketball</option>
+              <option value="community">Volunteering and community</option>
+            </select>
+          </div>
+          <div class="auth-field">
+            <label for="registerPassword">Create a password</label>
+            <input id="registerPassword" name="password" type="password" autocomplete="new-password" placeholder="At least 8 characters" minlength="8" required>
+          </div>
+          <label class="auth-checkbox auth-updates">
+            <input type="checkbox" name="updates">
+            Send me club news and event updates.
+          </label>
+          <button class="auth-submit" type="submit">Create my account ↗</button>
+          <p id="registerMessage" class="auth-message" role="status" aria-live="polite"></p>
+        </form>
+
+        <p class="auth-switch">Already a member? <a href="login.html">Log in</a></p>
+        <p class="auth-note">This is a demo form. It does not create or save an account yet.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer auth-footer">
+    <span>© 2025 Elite Ballers BC</span>
+    <a href="index.html">Return to the club website</a>
+  </footer>
+</body>
+</html>
+
